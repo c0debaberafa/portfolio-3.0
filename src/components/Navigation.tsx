@@ -1,19 +1,42 @@
-export default function Navigation() {
+import { TranslateIcon, SunIcon } from "@phosphor-icons/react";
+
+export default function Navigation({ activeSection, onSectionChange }) {
   return (
-    <div className="sticky top-0 mx-auto max-w-5-xl px-4">
-      <header className="py-4 gap-8">
-        <div className="flex flex-col items-center gap-2">
+    <div className="sticky top-0 mx-auto w-full px-4 bg-black/40 backdrop-blur-sm">
+      <header className="py-4 sm:py-8 gap-8">
+        <div className="flex flex-row justify-center gap-8">
           <nav className="flex gap-4 text-sm ">
-            <a className="text-white/40 hover:text-white transition-colors">
+            <button
+              className="text-white/40 hover:text-white transition-colors duration-300"
+              onClick={() => onSectionChange("about")}
+            >
               about
-            </a>
-            <a className="text-white/40 hover:text-white transition-colors">
+            </button>
+            <button
+              className="text-white/40 hover:text-white transition-colors duration-300"
+              onClick={() => onSectionChange("experience")}
+            >
               experience
-            </a>
-            <a className="text-white/40 hover:text-white transition-colors">
+            </button>
+            <button
+              className="text-white/40 hover:text-white transition-colors duration-300"
+              onClick={() => onSectionChange("projects")}
+            >
               projects
-            </a>
+            </button>
           </nav>
+          <div className="flex flex-row gap-4 items-center">
+            <TranslateIcon
+              size={16}
+              weight="regular"
+              className="text-white/40 hover:text-white transition-colors duration-300"
+            />
+            <SunIcon
+              size={16}
+              weight="regular"
+              className="text-white/40 hover:text-white transition-colors duration-300"
+            />
+          </div>
         </div>
       </header>
     </div>

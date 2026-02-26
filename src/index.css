@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: "Firple";
-  src: url("/fonts/Firple-Regular.ttf") format("ttf");
+  src: url("/fonts/Firple-Bold.ttf") format("ttf");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -18,4 +18,13 @@
 
 @theme {
   --font-sans: "Firple", monospace;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
