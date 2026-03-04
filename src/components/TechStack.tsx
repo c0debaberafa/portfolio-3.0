@@ -196,8 +196,8 @@ export default function TechStack() {
       : techItems.filter((item) => item.categories.includes(activeCategory));
 
   return (
-    <section className="max-w-3xl flex flex-col w-full items-center justify-center  bg-black">
-      <h2 className="text-sm text-white/80 font-bold">my tech stack</h2>
+    <section className="max-w-3xl flex flex-col w-full items-center justify-center  bg-black py-2">
+      <h2 className="text-sm text-white/80">my tech stack</h2>
       <div className="mb-2 flex flex-wrap items-center justify-center mx-8">
         {categories.map((cat) => (
           <button
@@ -215,18 +215,22 @@ export default function TechStack() {
           </button>
         ))}
       </div>
+      <div className="relative w-full max-w-4xl">
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-black via-black/80 to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-black via-black/80 to-transparent" />
 
-      <div className="overflow-x-auto overflow-y-hidden w-full max-w-4xl no-scrollbar scroll-smooth">
-        <div className="flex flex-row gap-2 min-w-full justify-center">
-          {visibleItems.map(({ name, img }) => (
-            <div
-              key={name}
-              className="shrink-0 w-12 aspect-square flex items-center justify-center rounded-lg hover:scale-125 transition-all duration-300"
-              title={name}
-            >
-              <img src={img} alt={name} className="h-8 w-8 object-contain" />
-            </div>
-          ))}
+        <div className="overflow-x-auto overflow-y-hidden w-full no-scrollbar scroll-smooth">
+          <div className="flex flex-row gap-2 min-w-full justify-center">
+            {visibleItems.map(({ name, img }) => (
+              <div
+                key={name}
+                className="shrink-0 w-12 aspect-square flex items-center justify-center rounded-lg hover:scale-125 transition-all duration-300"
+                title={name}
+              >
+                <img src={img} alt={name} className="h-8 w-8 object-contain" />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

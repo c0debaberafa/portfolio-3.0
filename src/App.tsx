@@ -12,14 +12,14 @@ function App() {
   >("about");
 
   return (
-    <div className="min-h-screen  text-white flex flex-col">
+    <div className="min-h-screen text-white flex flex-col">
       <ParticlesBackground />
-      <div className="z-10 mx-auto w-full min-h-screen flex flex-col max-w-3xl">
-        <Navigation
-          activeSection={activeSection}
-          onSectionChange={setActiveSection}
-        />
-        <div className="flex-1 py-8 w-full">
+      <Navigation
+        activeSection={activeSection}
+        onSectionChange={setActiveSection}
+      />
+      <div className="z-10 mx-auto w-full flex-1 flex flex-col max-w-3xl">
+        <div className="flex-1 py-4 w-full">
           {activeSection === "about" && <Hero />}
           {activeSection === "experience" && <Experience />}
           {activeSection === "projects" && <Projects />}
