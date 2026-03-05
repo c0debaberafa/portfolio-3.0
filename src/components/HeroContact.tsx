@@ -42,7 +42,7 @@ export default function HeroContact() {
 
   const sharedIconProps = {
     size: 24,
-    weight: "regular",
+    weight: "regular" as const,
   };
 
   return (
@@ -56,12 +56,12 @@ export default function HeroContact() {
               <a key={name} href={href} target="_blank" rel="noreferrer">
                 <Icon
                   {...sharedIconProps}
-                  className="text-white/40 hover:text-white transition-colors duration-300"
+                  className="text-[color:var(--fg-40)] hover:text-[color:var(--fg)] transition-colors duration-300"
                 />
               </a>
             ))}
           </div>
-          <div className="flex flex-row justify-center items-center text-white/40 hover:text-white transition-colors duration-300 gap-1">
+          <div className="flex flex-row justify-center items-center text-[color:var(--fg-40)] hover:text-[color:var(--fg)] transition-colors duration-300 gap-1">
             <EnvelopeSimpleIcon className="" size={24} weight="regular" />
             <span className="text-md">rafa@tora.media</span>
           </div>

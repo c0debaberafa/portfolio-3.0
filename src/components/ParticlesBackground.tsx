@@ -1,18 +1,44 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { useTheme } from "../theme/ThemeProvider";
 
 const ParticlesBackground = () => {
+  const { theme } = useTheme();
+  const scriptLoadedRef = useRef(false);
+
   useEffect(() => {
     if (typeof window === "undefined") return;
+
+    const loadParticles = () => {
+      if (!window.particlesJS) return;
+
+      const anyWindow = window as unknown as {
+        pJSDom?: Array<{ pJS: { fn: { vendors: { destroypJS: () => void } } } }>;
+      };
+
+      const existing = anyWindow.pJSDom?.[0];
+      if (existing) {
+        existing.pJS.fn.vendors.destroypJS();
+        anyWindow.pJSDom = [];
+      }
+
+      window.particlesJS.load(
+        "particles",
+        theme === "light" ? "/particles-light.json" : "/particles.json",
+      );
+    };
+
+    if (scriptLoadedRef.current) {
+      loadParticles();
+      return;
+    }
 
     const script = document.createElement("script");
     script.src = "https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js";
     script.onload = () => {
-      if (window.particlesJS) {
-        // Load particles in main background
-        window.particlesJS.load("particles", "/particles.json");
-      }
+      scriptLoadedRef.current = true;
+      loadParticles();
     };
     document.head.appendChild(script);
 
@@ -22,7 +48,7 @@ const ParticlesBackground = () => {
       );
       if (existingScript) existingScript.remove();
     };
-  }, []);
+  }, [theme]);
 
   return (
     <>
@@ -35,7 +61,7 @@ const ParticlesBackground = () => {
           width: "100vw",
           height: "100vh",
           zIndex: 0,
-          backgroundColor: "black",
+          backgroundColor: "var(--bg)",
         }}
       ></div>
 
@@ -49,7 +75,7 @@ const ParticlesBackground = () => {
           height: "100vh",
           zIndex: 1,
           pointerEvents: "none",
-          mixBlendMode: "lighten",
+          mixBlendMode: theme === "light" ? "multiply" : "lighten",
         }}
       >
         <div
